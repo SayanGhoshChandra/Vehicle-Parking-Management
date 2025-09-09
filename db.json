@@ -1,0 +1,44 @@
+{
+  "User": [
+    {
+      "id": "dc00",
+      "name": "dharun",
+      "email": "dharun1@gmail.com",
+      "aadhar": 234567876543,
+      "password": "sade",
+      "role": "Customer"
+    },
+    {
+      "id": "0c52",
+      "name": "vikasgandham",
+      "email": "vikas1@gmail.com",
+      "aadhar": 876543212345,
+      "password": "qor",
+      "role": "Staff"
+    },
+    {
+      "id": "a113",
+      "name": "rahulsen",
+      "email": "rah@gmail.com",
+      "aadhar": 234567654345,
+      "password": "opq",
+      "role": "Customer"
+    },
+    {
+      "id": "882b",
+      "name": "sourajoti",
+      "email": "sou@gmail.com",
+      "aadhar": 123454324444,
+      "password": "saw",
+      "role": "Customer"
+    },
+    {
+      "id": "4ff0",
+      "name": "arijit",
+      "email": "ar@gmail.com",
+      "aadhar": 876543523456,
+      "password": "sad",
+      "role": "Customer"
+    }
+  ]
+}
