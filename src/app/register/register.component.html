@@ -10,6 +10,10 @@
       Back to Home
     </a>
 
+
+    
+
+
     <!-- Registration card -->
     <mat-card class="shadow-luxury gradient-card backdrop-blur-sm">
       <!-- Header -->
@@ -75,10 +79,21 @@
             </mat-error>
           </mat-form-field>
 
+
+
+
+
+            <div *ngIf="message" class="text-danger mb-3">
+            {{ message }}
+          </div>
+
+
+
           <!-- Submit Button -->
           <button type="submit" class="btn-gradient">
             Create Account
           </button>
+
         </form>
       </mat-card-content>
     </mat-card>

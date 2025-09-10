@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import User from '../User';
 import { Rest1Service } from '../rest1.service';
+import { ShareData1Service } from '../share-data1.service';
 
 @Component({
   selector: 'app-register',
@@ -12,10 +13,11 @@ import { Rest1Service } from '../rest1.service';
 })
 export class RegisterComponent {
   userLst: any;
+message: string = '';
 
 
   
-  constructor(private fb : FormBuilder, private route : Router,private restService:Rest1Service){
+  constructor(private fb : FormBuilder, private route : Router,private restService:Rest1Service, private shareDataService : ShareData1Service){
    this.addOrEditForm = this.fb.group({
   name: ['', [Validators.required, Validators.pattern('[a-zA-Z ]*')]],
   role: ['', Validators.required],
@@ -43,6 +45,13 @@ export class RegisterComponent {
 }
 
 AddDataInBackend(){
+    if (this.addOrEditForm.invalid) {
+      this.message = 'Please fill in all required fields correctly.';
+      return;
+    }
+
+
+
   let name= this.addOrEditForm.get(['name'])?.value;
   let email=this.addOrEditForm.get(['email'])?.value;
   let aadhar=this.addOrEditForm.get(['aadhar'])?.value;
@@ -53,11 +62,13 @@ AddDataInBackend(){
   let userRec: User = new User(name,email,aadhar,password,role);
   
   this.restService.insertData(userRec).subscribe({
-    next:(data: any) => {alert('Registration succesful'); this.getDataFromService();},
+    next:(data: any) => {alert('Registration successful'); this.getDataFromService();},
     error : (err: any) => alert(JSON.stringify(err)),
-    complete : () => console.log('Insert operation is succesful')
+    complete : () => console.log('Insert operation is successful')
   })
  this.bDisplayInsertRecordForm=false;
+
+
 
 }
 
