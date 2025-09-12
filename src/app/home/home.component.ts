@@ -12,7 +12,7 @@ import { Rest1Service } from '../rest1.service';
 })
 export class HomeComponent {
 title = 'MyProject2';
-  parkingHeroBg='/parking2.jpg';
+  parkingHeroBg='/Users/parking2.jpg';
 
   features=[
     {icon: 'local_parking',title: 'Real Time Availability',description: 'Find parking spots instantly.'},
